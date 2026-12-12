@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource/dm-mono/400.css";
 import "./reference.css";
+import "./refinement.css";
 
 export const metadata: Metadata = {
   title: "Asmit Kaushal — AI Agents & Software",

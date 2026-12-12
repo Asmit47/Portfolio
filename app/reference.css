@@ -147,7 +147,6 @@ html:has(.site-menu[open]) { overflow: hidden; }
   line-height: .9;
   letter-spacing: -.052em;
   -webkit-text-stroke: .021em currentColor;
-  animation: mast-in .78s cubic-bezier(.22,.7,.25,1) both;
 }
 .mast-type i { font-style: normal; font-size: .72em; -webkit-text-stroke: .007em currentColor; }
 .mast-type > span:first-child { transform: translateX(-3.5%) scaleX(1.038); }
@@ -160,15 +159,6 @@ html:has(.site-menu[open]) { overflow: hidden; }
   width: clamp(155px, 56.15vw, 305px);
   height: auto;
   border-radius: 8px;
-  animation: portrait-in .78s .06s cubic-bezier(.22,.7,.25,1) both;
-}
-@keyframes mast-in {
-  from { clip-path: inset(0 0 100%); transform: translateY(30px); opacity: .32; }
-  to { clip-path: inset(-10%); transform: translateY(0); opacity: 1; }
-}
-@keyframes portrait-in {
-  from { clip-path: inset(16% 0 0); transform: translate(-50%, 23px); opacity: .18; }
-  to { clip-path: inset(0); transform: translate(-50%, 0); opacity: 1; }
 }
 .mast-footer {
   position: absolute;
@@ -265,7 +255,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   box-shadow: 4px 18px 24px -19px #0007;
 }
 .folder-face::before { background: var(--card); border: 1px solid var(--line); border-bottom: 0; transform: translateY(-2px); }
-.folder-face h3 { font-size: clamp(1.08rem, 5.2vw, 1.65rem); font-weight: 700; line-height: 1.03; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.folder-face h4 { font-size: clamp(1.08rem, 5.2vw, 1.65rem); font-weight: 700; line-height: 1.03; letter-spacing: -.025em; overflow-wrap: anywhere; }
 .folder-arrow { display: grid; place-items: center; flex: 0 0 34px; min-height: 34px; background: var(--ink); color: var(--inverse); border-radius: 9px; }
 .folder-link:hover .sheet-preview, .folder-link:focus-visible .sheet-preview { transform: translateY(-12px) rotate(9deg); }
 .folder-link:hover .sheet-top, .folder-link:focus-visible .sheet-top { transform: translateY(-6px) rotate(-4deg); }
@@ -386,13 +376,6 @@ html:has(.site-menu[open]) { overflow: hidden; }
 .footer-grid .text-link { min-height: 38px; font-size: .83rem; }
 .footer-end { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 4px 15px; margin-top: 28px; }
 .footer-end p { font-size: clamp(1.4rem, 5vw, 2.5rem); letter-spacing: -.035em; font-weight: 600; }
-.footer-art { overflow: clip; isolation: isolate; position: relative; display: grid; place-items: center; min-height: 240px; height: min(39vw, 480px); background: var(--raised); }
-.footer-art > span { position: absolute; z-index: -1; inset: 0; color: color-mix(in srgb, var(--ink) 12%, var(--raised)); font-weight: 700; font-size: clamp(4.5rem, 24vw, 24rem); letter-spacing: -.085em; line-height: .94; text-align: center; }
-.footer-marks { align-self: end; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; padding: 49px 12px 0; }
-.footer-marks > div { display: grid; place-items: center; width: clamp(33px, 9.3vw, 136px); aspect-ratio: 1; border: 2px solid var(--ink); border-radius: 20%; background: var(--raised); transform: rotate(var(--turn, -6deg)) translateY(var(--shift, 7%)); }
-.footer-marks > div:nth-child(2n) { --turn: 8deg; --shift: 14%; }
-.footer-marks > div:nth-child(3n) { --turn: -11deg; --shift: 22%; background: var(--ink); color: var(--inverse); }
-.footer-marks svg { width: 62%; height: 62%; }
 
 @media (max-width: 639px) {
   .site-header { width: calc(100% - 40px); }
@@ -411,7 +394,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .skills-grid .stack li { padding: 12px; font-size: .96rem; }
   .skills-section { padding-bottom: 175px; }
   .folder-grid { gap: 62px; }
-  .folder-face h3 { font-size: clamp(1.2rem, 6.25vw, 1.58rem); }
+  .folder-face h4 { font-size: clamp(1.2rem, 6.25vw, 1.58rem); }
 }
 
 @media (min-width: 600px) {
@@ -423,7 +406,7 @@ html:has(.site-menu[open]) { overflow: hidden; }
   .skills-grid h3 { font-size: clamp(1.4rem, 3.5vw, 2.38rem); }
   .folder-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
   .folder-art { height: clamp(135px, 18vw, 238px); }
-  .folder-face h3 { font-size: clamp(1rem, 2.05vw, 1.65rem); }
+  .folder-face h4 { font-size: clamp(1rem, 2.05vw, 1.65rem); }
   .case-notes { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .automation-flow ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .automation-flow li { border-top: 1px solid var(--line); padding: 12px 14px; }
