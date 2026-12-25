@@ -1,93 +1,77 @@
 "use client";
 
-import { Ellipsis, GitFork, Moon, Sun, X } from "lucide-react";
+import { Ellipsis, Moon, Sun, X } from "lucide-react";
+import { scroll } from "motion";
 import { useEffect, useRef, useState } from "react";
+import { email, links, navigation } from "./profile";
 
-const primary = [["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]];
-const secondary = [["Skills", "#skills"], ["Experience", "#experience"], ["Automation", "#automation"]];
-
-export default function SiteNav({ github, linkedin }: { github: string; linkedin: string }) {
-  const dialog = useRef<HTMLDialogElement>(null);
-  const [expanded, setExpanded] = useState(false);
+export default function SiteNav() {
+  const menu = useRef<HTMLDialogElement>(null);
+  const brand = useRef<HTMLAnchorElement>(null);
   const [dark, setDark] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    try {
-      if (localStorage.getItem("portfolio-theme") === "dark") {
-        document.documentElement.dataset.theme = "dark";
-        setDark(true);
-      }
-    } catch { /* The theme still works when storage is disabled. */ }
+    setDark(document.documentElement.dataset.theme === "dark");
+    const word = brand.current!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    let timer: number;
+    const stop = scroll((_, { y }) => {
+      if (reduced.matches || !y.velocity) return;
+      word.style.transform = `rotate(${Math.max(-58, Math.min(58, y.velocity / 30))}deg)`;
+      clearTimeout(timer);
+      timer = window.setTimeout(() => { word.style.transform = ""; }, 140);
+    });
+    return () => { stop(); clearTimeout(timer); };
   }, []);
 
   function toggleTheme() {
-    const next = !dark;
-    document.documentElement.dataset.theme = next ? "dark" : "light";
-    setDark(next);
-    try { localStorage.setItem("portfolio-theme", next ? "dark" : "light"); } catch { /* Optional preference. */ }
+    const theme = dark ? "light" : "dark";
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try { localStorage.setItem("portfolio-theme", theme); } catch { /* Storage is optional. */ }
   }
 
-  function closeMenu() {
-    dialog.current?.close();
-    setExpanded(false);
-  }
+  const close = () => menu.current?.close();
+  const menuLinks = navigation.map(([label, href]) => (
+    <a href={href} key={href} onClick={close}>
+      <span aria-hidden="true">{Array.from(label, (letter, i) =>
+        <span key={i} style={{ animationDelay: i * 23 + "ms" }}>{letter}</span>)}</span>
+      <span className="sr-only">{label}</span>
+    </a>
+  ));
 
   return (
     <>
+      <a className="skip-link" href="#main">Skip to content</a>
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Asmit Kaushal, back to top">Asmit</a>
+        <a ref={brand} className="brand" href="/#top" aria-label="Asmit Kaushal, home">Asmit</a>
+        <nav className="quick-nav" aria-label="Quick links">
+          <a href="/#work">Work</a>
+          <a href="/#experience">Experience</a>
+          <a href="/#contact">Contact</a>
+        </nav>
         <div className="nav-actions">
-          <button type="button" className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={toggleTheme}>
-            {dark ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+          <button className="theme-toggle" aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} onClick={toggleTheme}>
+            {dark ? <Sun size={18} /> : <Moon size={18} />}
           </button>
-          <button
-            type="button"
-            className="menu-toggle"
-            aria-label="Navigation menu"
-            aria-haspopup="dialog"
-            aria-controls="site-menu"
-            aria-expanded={expanded}
-            onClick={() => {
-              dialog.current?.showModal();
-              setExpanded(true);
-            }}
-          >
-            <Ellipsis size={22} strokeWidth={3} aria-hidden="true" />
+          <button className="menu-toggle" aria-label="Navigation menu" aria-haspopup="dialog" aria-expanded={open} aria-controls="menu"
+            onClick={() => { menu.current?.showModal(); setOpen(true); }}>
+            <Ellipsis size={22} strokeWidth={3} />
           </button>
         </div>
       </header>
-      <dialog
-        ref={dialog}
-        id="site-menu"
-        className="site-menu"
-        aria-label="Navigation menu"
-        onClose={() => setExpanded(false)}
-        onClick={(event) => {
-          if (event.target !== event.currentTarget) return;
-          const box = event.currentTarget.getBoundingClientRect();
-          if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeMenu();
-        }}
-      >
+      <dialog id="menu" ref={menu} className="site-menu" aria-label="Navigation" onClose={() => setOpen(false)}
+        onClick={event => { if (event.target === event.currentTarget) close(); }}>
         <div className="menu-layout">
-          <button type="button" className="menu-close" onClick={closeMenu} autoFocus>
-            <span>close</span><span className="menu-circle"><X size={20} aria-hidden="true" /></span>
-          </button>
+          <button className="menu-close" aria-label="Close menu" onClick={close}>close <span><X size={23} /></span></button>
           <nav aria-label="Main navigation">
-            <div className="menu-primary">{primary.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}</div>
-            <div className="menu-secondary">{secondary.map(([label, href]) => <a key={href} href={href} onClick={closeMenu}>{label}</a>)}</div>
+            <div className="menu-primary">{menuLinks.slice(0, 3)}</div>
+            <div className="menu-secondary">{menuLinks.slice(3)}</div>
           </nav>
           <div className="menu-bottom">
-            <span>Asmit Kaushal · Lucknow, India</span>
-            <div>
-              <a className="menu-circle" aria-label="GitHub" href={github}><GitFork size={19} aria-hidden="true" /></a>
-              <a className="menu-circle" aria-label="LinkedIn" href={linkedin}>
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                  <rect x="1.5" y="1.5" width="17" height="17" rx="2" stroke="currentColor" />
-                  <circle cx="6" cy="6" r="1.15" fill="currentColor" />
-                  <path d="M6 9v5.5m4-5.5v5.5m0-3.1a2.1 2.1 0 1 1 4.2 0v3.1" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" />
-                </svg>
-              </a>
-            </div>
+            <a href={links.email}>{email}</a>
+            <div><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a></div>
           </div>
         </div>
       </dialog>
