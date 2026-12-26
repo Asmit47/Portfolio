@@ -71,7 +71,7 @@ export default function SiteNav() {
           </nav>
           <div className="menu-bottom">
             <a href={links.email}>{email}</a>
-            <div><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a></div>
+            <div><a href={links.github}>GitHub</a><a href={links.linkedin}>LinkedIn</a><a href={links.x}>X</a></div>
           </div>
         </div>
       </dialog>

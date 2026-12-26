@@ -43,6 +43,7 @@ export default function Contact() {
         <div className="socials">
           <a className="text-link" href={links.linkedin}>LinkedIn <ArrowUpRight size={15} /></a>
           <a className="text-link" href={links.github}>GitHub <ArrowUpRight size={15} /></a>
+          <a className="text-link" href={links.x}>X <ArrowUpRight size={15} /></a>
           <a className="text-link" href={links.resume} target="_blank" rel="noopener">Resume <ArrowUpRight size={15} /></a>
         </div>
       </div>

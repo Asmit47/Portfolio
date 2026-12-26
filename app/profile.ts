@@ -3,10 +3,12 @@ export const links = {
   email: `mailto:${email}`,
   github: "https://github.com/Asmit47",
   linkedin: "https://www.linkedin.com/in/asmitkaushal47",
+  x: "https://x.com/Asmitk47",
   resume: "/asmit-kaushal-resume.pdf",
   harvie: "https://harvie.me",
   harness: "https://github.com/Asmit47/Harness_Kit",
   honeyPot: "https://github.com/Asmit47/HoneyPotScamBot",
+  vendorInvoices: "https://github.com/Asmit47/vendor-invoice-automation",
 };
 
 export const navigation = [

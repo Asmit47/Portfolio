@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ArrowDown } from "lucide-react";
 import Opening from "./identity-art";
 import { experience, skills, links } from "./profile";
@@ -6,6 +7,23 @@ import SiteNav from "./site-nav";
 import Contact from "./contact";
 import Footer from "./footer";
 import Guide from "./guide";
+
+const title = "Asmit Kaushal | AI Engineer";
+const sharingTitle = "Asmit Kaushal | Software Engineer";
+const description = "Asmit Kaushal is an AI engineer in Lucknow, India, building AI agents, practical business automations, and software products.";
+const sharingImage = {
+  url: "/portfolio-share.png",
+  width: 1200,
+  height: 630,
+  alt: "Asmit Kaushal, Software Engineer, alongside his portrait",
+};
+
+export const metadata: Metadata = {
+  title,
+  description,
+  openGraph: { title: sharingTitle, description, type: "website", url: "/", images: [sharingImage] },
+  twitter: { card: "summary_large_image", title: sharingTitle, description, creator: "@Asmitk47", images: [sharingImage] },
+};
 
 function Skills() {
   return (
@@ -64,8 +82,8 @@ export default function Home() {
       <SiteNav />
       <main id="main" tabIndex={-1}>
         <Opening />
-        <Skills />
         <Projects />
+        <Skills />
         <Experience />
         <Contact />
       </main>

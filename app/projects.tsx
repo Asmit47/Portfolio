@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { ArrowDown, ArrowUpRight, ChevronDown, X } from "lucide-react";
 import FolderCard from "./folder-card";
-import { links, workflows } from "./profile";
+import { links } from "./profile";
+import WorkflowCase from "./workflow-case";
 
 type Project = {
   id: string;
   title: string;
   subtitle: string;
   summary: string;
-  steps: string[];
-  details: { title: string; body: string }[];
+  steps?: string[];
+  details?: { title: string; body: string }[];
   actions: [string, string][];
   preview?: string;
   tools?: string;
@@ -34,10 +35,8 @@ const projects: Project[] = [
   {
     id: "automation",
     title: "Workflow Automation",
-    subtitle: "Client workflows",
-    summary: "When your team is with a customer, who answers the next call? I’ve built systems for clinics and small businesses that handle routine requests and follow-ups.",
-    steps: ["Receive a call", "Understand the request", "Check availability", "Book the appointment"],
-    details: workflows,
+    subtitle: "Voice AI receptionist",
+    summary: "I built a voice AI receptionist that answers routine patient questions and books appointments over the phone while the clinic team is busy.",
     actions: [["Discuss your workflow", "#contact"], ["Freelance services", "/freelance"]],
     caseStudy: true,
   },
@@ -80,40 +79,50 @@ export default function Projects() {
       <ul id="work-projects" className="folder-grid">
         {projects.map(project => <FolderCard key={project.id} {...project} action={project.caseStudy ? "Read case study" : "View project"} />)}
       </ul>
-      {projects.map(({ id, title, subtitle, summary, tools, preview, steps, details, actions }) => (
-        <article className="case" id={id} key={id} aria-label={title} tabIndex={-1}>
-          <div className="case-heading">
-            <p>Project details</p>
-            <a className="icon-button" aria-label={`Close ${title} and return to folder`} href={`#folder-${id}`}><X size={20} /></a>
-          </div>
-          <div className="case-grid">
-            {preview ? (
-              <a className="case-visual" href={links.harvie}>
-                <Image src={preview} alt="Visit Harvie’s website" width={720} height={340} unoptimized />
-              </a>
-            ) : (
-              <ol className="case-visual process" aria-label="How it works">
-                {steps.map((step, index) => <li key={step}>{index > 0 && <ArrowDown size={18} />}{step}</li>)}
-              </ol>
-            )}
-            <div className="case-description">
-              <h3>{title}</h3>
-              <p>{subtitle}</p>
-              <p className="case-summary">{summary}</p>
-              {tools && <p className="tools">{tools}</p>}
-              <div className="case-actions">
-                {actions.map(([text, href]) => <a key={text} className="text-link" href={href}>{text}<ArrowUpRight size={16} /></a>)}
-              </div>
-              {details.map(({ title, body }, i) => (
-                <details key={title} open={i === 0}>
-                  <summary>{title}<ChevronDown size={17} /></summary>
-                  <p>{body}</p>
-                </details>
-              ))}
+      {projects.map(({ id, title, subtitle, summary, tools, preview, steps, details, actions, caseStudy }) => {
+        const overview = (
+          <>
+            <h3>{title}</h3>
+            <p>{subtitle}</p>
+            <p className="case-summary">{summary}</p>
+            {tools && <p className="tools">{tools}</p>}
+            <div className="case-actions">
+              {actions.map(([text, href]) => <a key={text} className="text-link" href={href}>{text}<ArrowUpRight size={16} /></a>)}
             </div>
-          </div>
-        </article>
-      ))}
+          </>
+        );
+
+        return (
+          <article className="case" id={id} key={id} aria-label={title} tabIndex={-1}>
+            <div className="case-heading">
+              <p>Project details</p>
+              <a className="icon-button" aria-label={`Close ${title} and return to folder`} href={`#folder-${id}`}><X size={20} /></a>
+            </div>
+            {caseStudy ? <WorkflowCase>{overview}</WorkflowCase> : (
+              <div className="case-grid">
+                {preview ? (
+                  <a className="case-visual" href={links.harvie}>
+                    <Image src={preview} alt="Visit Harvie’s website" width={720} height={340} unoptimized />
+                  </a>
+                ) : (
+                  <ol className="case-visual process" aria-label="How it works">
+                    {steps?.map((step, index) => <li key={step}>{index > 0 && <ArrowDown size={18} />}{step}</li>)}
+                  </ol>
+                )}
+                <div className="case-description">
+                  {overview}
+                  {details?.map(({ title, body }, i) => (
+                    <details key={title} open={i === 0}>
+                      <summary>{title}<ChevronDown size={17} /></summary>
+                      <p>{body}</p>
+                    </details>
+                  ))}
+                </div>
+              </div>
+            )}
+          </article>
+        );
+      })}
     </section>
   );
 }
